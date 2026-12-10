@@ -4,17 +4,33 @@
 - Once downloaded and extracted, you will have an img format image file.
 
 **Download Latest Version System Image**
-**Name:** unihiker_v0.4.2_20260128_2257.7z
 
-| **Download channel**            |                                                                                                        |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Download:**                   | [Click to download](https://download3.dfrobot.com.cn/unihiker/img/unihiker_v0.4.2_20260128_2257.7z)  |
-| **Download from Google Drive:** | [Click to download](https://drive.google.com/drive/folders/1JU73SOyN5VmpB6ilbxVNvCB9qXfc-Qo-?usp=sharing) |
+- **Version:** V0.5.0
+- **Name:** `unihiker_v0.5.0.md5.19fd3bff3748a2eb92789d4eee8ea154.7z`
+- **Extracted file:** `unihiker_v0.5.0.md5.19fd3bff3748a2eb92789d4eee8ea154.img`
+
+| **Download channel** | |
+| --- | --- |
+| **Download:** | [Click to download](https://download3.dfrobot.com.cn/unihiker/img/unihiker_v0.5.0.md5.19fd3bff3748a2eb92789d4eee8ea154.7z) |
+| **Older downloads:** | [Google Drive](https://drive.google.com/drive/folders/1JU73SOyN5VmpB6ilbxVNvCB9qXfc-Qo-?usp=sharing) |
 
 ## **Release Logs**
 
+### **V0.5.0 :**
+
+!!! note
+    To flash V0.5.0 or later from a computer, use UNIHIKER Batch Tool V2.4 or later (Windows, macOS, or Linux) or the new command-line tool. On Windows, the flashing driver has changed. See the [Burning Guide](./unihiker_os_burn.md) for details.
+
+- Upgraded the base system to Debian 12 (Bookworm) with Linux kernel 6.1.
+- Retained all features from V0.4.2.
+- Added Wi-Fi connection and software package source settings to the Home menu.
+- Switched the default Python environment to Python 3.12 managed by pyenv.
+- Pre-installed the Mind+ V2 remote desktop service.
+- Added [Recovery mode](./recovery-mode.md). Hold the A button during power-on to enter Recovery, where you can reset the device, update the system from a USB flash drive or microSD (TF) card, and back up or restore user data.
 
 ### **V0.4.2 :**
+
+[Download V0.4.2](https://download3.dfrobot.com.cn/unihiker/img/unihiker_v0.4.2_20260128_2257.7z)
 
 - Pre-installed Libraries: Integrated various Python libraries, including model_mp_io and model_mp_core for model inference.
 - SIoT Upgrade: Updated SIoT V2 to fix web pop-up error issues.

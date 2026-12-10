@@ -3,7 +3,7 @@ If you need to update your UNIHIKER system to the latest version or restore a ma
 
 ## **1. File Backup**
 
-- Before re-flashing the OS image, please note that all files on the UNIHIKER, including those in the root directory, will be cleared and cannot be restored. We recommend backing up any necessary files before proceeding with the firmware flashing process.
+- Flashing the OS image from a computer clears all files on the UNIHIKER, including those in the root directory. Back up any files you need first. When updating in [Recovery mode](./recovery-mode.md), you can keep user data by leaving **Erase user data** unchecked.
 - To save personal files from the root directory before flashing the OS, you can use the SMB function to copy them to your computer. After the OS is refreshed, you can copy the files back to the UNIHIKER. Please note that hidden files will not be copied.
 
 ## **2. Download OS file**
@@ -14,7 +14,8 @@ Before burning the system image, you need to download the image file first. You 
 ## **3. Burning OS**
 After preparing the system image file and UNIHIKER, you can choose the appropriate burning tool according to your situation.
 
-- [click here](./unihiker_os_burn.md)
+- [Burning Guide](./unihiker_os_burn.md): Flash a system image from a computer.
+- [Recovery Mode](./recovery-mode.md): Update from a USB flash drive or microSD card if the M10 already runs V0.5.0 or later.
 
 ## **4. Initial Setup**
 After the system image is burned, the system is in its initial state, and you need to select the language and calibrate the touch screen.
@@ -48,7 +49,7 @@ After the system image is burned, the system is in its initial state, and you ne
 | --- | --- |
 | A | Restart the burning tool and try burning again. If it still exists, power off the board and re-enter the burning mode, then restart the burning tool to burn. or try using the Command-line Tool.If it still doesn't work, you can try reinstalling the driver, or changing the computer. |
 
-| **Q** | **How to install the driver manually?**  |
+| **Q** | **How do I manually install the driver for the legacy V2.3 Batch Tool?** |
 | --- | --- |
 | **A** | Download the driver package,and run zadig as an administrator: [driver](https://zadig.akeo.ie/) |
 | 1 | To select the unihiker option in the Zadig list, unplug and hold the home button while plugging in the unihiker (checking or unchecking "List All Device" in Options refreshes the list). Click "Install Driver" to install the driver. When prompted, check "Always trust..." and click "Install." The installation is successful when "successfully" appears. <br> ![image.png](img/7.Burn OS Image/59fffc6c52ff1d158d5436afb7979b28.png) |
@@ -61,13 +62,24 @@ After the system image is burned, the system is in its initial state, and you ne
 | --- | --- |
 | A | [click](https://www.dfrobot.com/forum/topic/327538) |
 
-| **Q** | **How to use a working unihiker to flash the firmware onto another unihiker??** |
+| **Q** | **Can I use a working UNIHIKER to flash a system image onto another UNIHIKER?** |
 | --- | --- |
 | A |  [click here](https://www.dfrobot.com/forum/topic/339927) |
 
-
+| **Q** | **Can I update the system directly from a USB flash drive or microSD (TF) card?** |
+| --- | --- |
+| A | Yes, if your UNIHIKER M10 is already running V0.5.0 or later. Copy an extracted V0.5.0 or later `.img` file to the root of an exFAT USB flash drive or microSD card. Insert it, hold **A** while powering on the board, and select **System Update** in Recovery. See [System Update from USB or microSD](./recovery-mode.md#system-update-from-usb-or-microsd) for the full steps. If your board is running an older image, flash V0.5.0 or later from a computer first. |
 
 If you encounter any issues that cannot be resolved during use, please don't hesitate to contact us through either of the methods listed below:
 
 1. Join our UNIHIKER channel by the link https://discord.gg/rvvfNCvBKv.
 2. Send emails to our mailbox: unihiker@dfrobot.com  
+
+## **6. System Image Source Code**
+
+The source code for building UNIHIKER M10 system images is available on GitHub in two editions:
+
+- **[Full system (Product BSP)](https://github.com/UNIHIKER/unihikerM10-product-BSP):** Builds a system image with the same features as the system preinstalled on the UNIHIKER M10, including the bundled libraries and UNIHIKER interface. This is the long-term maintained edition.
+- **[Minimal system (BSP)](https://github.com/UNIHIKER/unihikerM10-bsp):** Builds an image with only the core Debian system and the hardware drivers needed for the M10. It does not include the full system's bundled libraries or the UNIHIKER-specific UI. It is intended for hobbyists who want to experiment with a minimal system.
+
+See each repository's README for build instructions.

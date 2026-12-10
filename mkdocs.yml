@@ -298,6 +298,7 @@ nav:
         - SystemAndConfiguration/UnihikerOS/index.md
         - OS Image Guide: SystemAndConfiguration/UnihikerOS/unihiker_os_image.md
         - Burning Guide: SystemAndConfiguration/UnihikerOS/unihiker_os_burn.md
+        - Recovery Mode: SystemAndConfiguration/UnihikerOS/recovery-mode.md
     - 🔧 Troubleshooting: 
       - Troubleshooting/index.md
       - Error firmware version self boardname KeyError: Troubleshooting/Error_firmware_version_self_boardname__KeyError_.md

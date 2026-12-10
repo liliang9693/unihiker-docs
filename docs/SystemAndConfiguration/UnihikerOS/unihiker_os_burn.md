@@ -1,29 +1,40 @@
 ## **Burning tool**
 
-You need to use the Command-line Tool to burn the system image. If you are using Windows, you can also choose a batch burning tool with a GUI interface.
+To flash a system image from a computer, use the UNIHIKER Batch Tool or the command-line tool for your platform. Choose the tool based on the version of the image you want to flash. If your UNIHIKER M10 is already running V0.5.0 or later, you can also use [Recovery mode](./recovery-mode.md) to update from a USB flash drive or microSD card.
 
-## **1.1 Batch Tool for Windows**
+## **1.1 UNIHIKER Batch Tool**
 
-**Windows version (no installation required, just extract and run):**
+The Batch Tool can flash up to 10 UNIHIKER boards at once. Use V2.4 or later for V0.5.0 or later system images, and Windows V2.3 for earlier system images.
 
-| **Download channel**            | **Windows**                                                                                         |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| **Download:**                   | [Click to download](https://download3.dfrobot.com.cn/unihiker/Burner/UNIHIKER_Batch_Tool_V2.3_2023.4_en.zip) |
-| **Download from Google Drive:** | [Click to download](https://drive.google.com/drive/folders/1JU73SOyN5VmpB6ilbxVNvCB9qXfc-Qo-?usp=sharing)    |
+| **System image version** | **Windows** | **macOS** | **Linux** |
+| --- | --- | --- | --- |
+| V0.5.0 or later | [Download](https://download3.dfrobot.com.cn/unihiker/Burner/UNIHIKER-Batch-Tool-v2.4.5-win.zip) | [Download](https://download3.dfrobot.com.cn/unihiker/Burner/UNIHIKER-Batch-Tool-v2.4.5-macos.zip) | [Download](https://download3.dfrobot.com.cn/unihiker/Burner/UNIHIKER-Batch-Tool-v2.4.5-linux.zip) |
+| Earlier than V0.5.0 | [Download V2.3](https://download3.dfrobot.com.cn/unihiker/Burner/UNIHIKER_Batch_Tool_V2.3_2023.4_en.zip) or [browse Google Drive](https://drive.google.com/drive/folders/1JU73SOyN5VmpB6ilbxVNvCB9qXfc-Qo-?usp=sharing) | Use the [legacy command-line tool](#21-command-line-tool). | Use the [legacy command-line tool](#21-command-line-tool). |
+
+Extract the ZIP file before opening the tool:
+
+- **Windows:** Run `UNIHIKERBatchTool.exe` as an administrator.
+- **macOS:** Open `UNIHIKERBatchTool.dmg`, drag the app into **Applications**, then open it from there.
+- **Linux (Ubuntu 22.04 or later, x86-64):** In the directory containing the extracted `.deb`, run `sudo apt install ./UNIHIKERBatchTool_Linux.deb`. Open **UNIHIKER Batch Tool** from the applications menu. If the **USB Permission Setup** dialog appears, follow the prompts to install the rules, then disconnect and reconnect the board before flashing.
+
+!!! warning
+    V0.5.0 introduced a different Windows flashing driver. At startup, V2.4 detects and replaces the old driver with the new one. Once the new driver is installed, V2.3 cannot flash images earlier than V0.5.0 until the legacy driver is restored.
+
+The screenshots below show the Windows V2.3 tool. Button labels may differ on other versions or platforms. With V2.4 or later, installation starts automatically after flashing.
 
 ### **1.2 Load OS file**
 
-- To use the UNIHIKER Batch Tool, open the UNIHIKERBatchTool.exe file as an administrator and click on the Load button. Select the system image (img) file and the file path will be displayed below.
+- Use the load button (**Load System File** on macOS and Linux) to select the system image (`.img`). Wait for the tool to finish verifying the image before flashing.
 
 !!! note
-    The V2.3 image burning tool now includes a file verification function. After loading the system file, the md5 verification will be performed on the file, which may take between 30 seconds to 5 minutes depending on the computer's performance. If the md5 value after the file name is inconsistent, it will prompt that the image is damaged.
+    Keep the original image filename. If the filename contains an MD5 value, the Batch Tool uses it to verify the file. This may take 30 seconds to 5 minutes, depending on your computer. If the checksums do not match, download the image again.
 
 ![](img/7.Burn OS Image/1720595533519-240588b2-4722-4b7f-be5d-9a27c066674c.png)
 
-### **1.3 Enter firmware flashing mode**
+### **1.3 Enter system image flashing mode**
 
 - Before using the batch tool, please disconnect the UNIHIKER from the power source and remove the memory card.
-- To enter firmware flashing mode, hold down the Home button on the board and connect it to your computer via USB cable. The board will display a white screen and should be recognized as a new device by the software.
+- To enter flashing mode, hold down the Home button on the board and connect it to your computer via USB cable. The board will display a white screen and should be recognized as a new device by the software.
 - Once the software has recognized the board as a new device, you can release the Home button. If you need to flash multiple boards at the same time, simply repeat the steps above for each board.
 
 ![](img/7.Burn OS Image/1720595551635-b2de2ce6-a76e-470e-9c41-a47839917be2.png)
@@ -31,26 +42,26 @@ You need to use the Command-line Tool to burn the system image. If you are using
 
 ### **1.4 Start burning**
 
-- Once the board to be flashed is recognized, click on "Burn" to begin the firmware flashing process. If this is the first time connecting the board, the driver will be installed before flashing can begin.
+- Once the board is recognized, start flashing the system image (**Start Flashing** on macOS and Linux, **Burn** in Windows V2.3). On Windows, the tool may need to install the driver before the first flash.
 
 !!! note
-    While the firmware is being flashed, check the output information in the lower window. If it seems to be stuck at a certain step for more than 5 minutes, please refer to the troubleshooting section at the end of the page for possible solutions.
+    While the system image is being flashed, check the output information in the lower window. If it seems to be stuck at a certain step for more than 5 minutes, please refer to the troubleshooting section at the end of the page for possible solutions.
 
 ![](img/7.Burn OS Image/1720595579656-76e54276-2a76-4190-88d7-825d89b253ce.png)
 
 ### **1.5 Burning Completed**
 
-- If you are flashing multiple boards, you will need to wait for each one to reach 100% or prompt an error before proceeding. Once the progress reaches 100%, the firmware flashing process is complete.
+- If you are flashing multiple boards, you will need to wait for each one to reach 100% or prompt an error before proceeding. Once the progress reaches 100%, the system image has been flashed.
 
 ![](img/7.Burn OS Image/1720595595184-7df036e7-9c21-49ab-8c90-3326e95a10ce.png)
 
 ### **1.6 Install System**
 
-- Once the firmware has finished flashing, click on "Install" to begin the installation process. The software will control all UNIHIKERs to restart and complete the installation of the new system.
-- The new system will be automatically installed on the UNIHIKER, and it may restart multiple times during the process, which usually takes about one minute. Once the installation is complete, the board will stay on the language selection screen.
-- During the installation process, please do not operate or power off the board. If a mistake is made, please re-flash the system.
+- **V2.4 or later:** There is no **Install** button. The board restarts and installs the system automatically after flashing finishes.
+- **V2.3:** After all boards have finished flashing, click **Install** to restart the boards and install the system.
+- The board may restart several times during installation, which usually takes about one minute. Wait for the UNIHIKER logo or language selection screen. Do not operate or power off the board during installation.
 
-![](img/7.Burn OS Image/1720595610836-2978848c-490c-42d6-b084-00723433b780.png)
+![Install button in V2.3](img/7.Burn OS Image/1720595610836-2978848c-490c-42d6-b084-00723433b780.png)
 
 ### **1.7 FAQ**
 
@@ -58,11 +69,34 @@ You need to use the Command-line Tool to burn the system image. If you are using
 
 ## **2.1 Command-line Tool**
 
-Unihiker's CPU is made by Rockchip, so we can use Rockchip's tool and execute commands to burn the system image.
+Use the Rockchip tool that matches the version of the system image. The legacy `rkdeveloptool` packages and scripts in sections 2.2–2.5 are only for images earlier than V0.5.0.
+
+### **V0.5.0 and later**
+
+1. Download and extract the [system image](./unihiker_os_image.md) to get the `.img` file.
+2. Download and extract the `upgrade_tool` package for your platform from the [UNIHIKER M10 BSP tools on GitHub](https://github.com/UNIHIKER/unihikerM10-product-BSP/tree/main/tools). The repository provides Linux (x86-64), macOS (Intel and Apple silicon), and Windows packages. On Windows, use the new flashing driver installed by Batch Tool V2.4 or later.
+3. Put the board in [flashing mode](#24-enter-flashing-mode). From the extracted tool folder, run the following commands. The first command lists connected boards. Wait until your board is listed before running the second command, and replace `image.img` with the path to your extracted image.
+
+**Linux and macOS:**
+
+```bash
+sudo ./upgrade_tool ld
+sudo ./upgrade_tool uf "image.img"
+```
+
+**Windows (Command Prompt):**
+
+```bat
+upgrade_tool.exe ld
+upgrade_tool.exe uf "image.img"
+```
+
+Wait for the board to restart and finish installing before disconnecting it.
+
 
 ### **2.2 File Preparation**
 
-To burn the OS for Unihiker, you need to prepare three files:
+For images earlier than V0.5.0, prepare three files:
 
 1. The img file of Unihiker's OS image.
 2. The loader boot bin file of Unihiker.
@@ -92,7 +126,7 @@ Repository Link: https://github.com/rockchip-linux/rkdeveloptool
 ### **2.4 Enter flashing mode**
 
 - Disconnect the UNIHIKER board from the power source (the memory card also needs to be removed)  
-- Press and hold the Home button on the board , and connect the board to your computer via USB cable. Then the board will enter the firmware flashing mode and display a white screen. The software should recognize the board as a new device.  
+- Press and hold the Home button on the board, then connect the board to your computer via USB cable. The board will enter flashing mode and display a white screen. The software should recognize the board as a new device.
 - Release the Home button now.  
 
 ![](https://dfimg.dfrobot.com/64228321aa9508d63a42c28b/wiki/a07417b99c96146ea81ba3bb4bd4ac2f.png)
